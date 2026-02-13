@@ -1,0 +1,68 @@
+/* LogoCarousel.css */
+.logo-carousel-container {
+  padding: 3rem 0;
+  background-color: #f3f4f6;
+  text-align: center;
+  overflow: hidden;
+}
+
+.logo-carousel-container h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+.logo-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-carousel-track {
+  display: flex;
+  width: calc(250px * 12); /* Adjust based on number of logos */
+  animation: scroll 20s linear infinite;
+}
+
+.logo-item {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  padding: 0 2rem;
+  margin: 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-item img {
+  max-height: 80%;
+  max-width: 100%;
+  transition: filter 0.3s ease;
+}
+
+
+
+/* Gradient fade effects */
+.logo-carousel::before,
+.logo-carousel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2;
+}
+
+
+
+/* Animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-250px * 6)); /* Half of total width */
+  }
+}
